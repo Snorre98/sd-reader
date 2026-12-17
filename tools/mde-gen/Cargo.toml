@@ -1,0 +1,24 @@
+[package]
+name = "mde-gen"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.95"
+description = "Model validator and Rust generator for the sd-reader intake language"
+
+[lib]
+name = "mde_gen"
+path = "src/lib.rs"
+
+[[bin]]
+name = "mde-gen"
+path = "src/main.rs"
+
+[dependencies]
+clap = { version = "4.6", features = ["derive"] }
+prettyplease = "0.2"
+proc-macro2 = "1"
+quote = "1"
+serde = { version = "1", features = ["derive"] }
+syn = { version = "2", features = ["full"] }
+thiserror = "2"
+toml = "1"

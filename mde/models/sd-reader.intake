@@ -1,0 +1,42 @@
+// M1 model for sd-reader. Conforms to mde/metamodel/intake.toml.
+// Regenerate with: cargo run -p mde-gen -- generate
+
+package sd_reader;
+
+media jpeg { extensions ["jpg", "jpeg"] }
+media heif { extensions ["heic", "heif"] }
+media tiff { extensions ["tif", "tiff"] }
+media raw  { extensions ["arw", "cr2", "cr3", "nef", "dng", "raf", "orf", "rw2"] }
+
+metadata {
+  camera       combine  [make, model] separator " " fallback "Unknown Camera";
+  capture_date priority [date_time_original, create_date, modify_date, file_modified];
+}
+
+layout camera_year_date = "{camera}/{year}/{date}";
+
+defaults {
+  destination pictures;
+  layout camera_year_date;
+  conflict_policy skip_identical;
+  delete_mode keep;
+  archive_dir "_archive";
+}
+
+workflow intake {
+  initial idle;
+  phase idle, scanning, review, planning, copying, completed, failed;
+
+  transition scan_started:           idle -> scanning;
+  transition rescan_started:         review | completed | failed -> scanning;
+  transition source_choice_required: scanning -> idle;
+  transition source_chosen:          idle -> scanning;
+  transition scan_succeeded:         scanning -> review;
+  transition scan_failed:            scanning -> failed;
+  transition transfer_confirmed:     review -> planning;
+  transition plan_ready:             planning -> copying;
+  transition transfer_completed:     planning | copying -> completed;
+  transition transfer_failed:        planning | copying -> failed;
+  transition transfer_cancelled:     planning | copying -> review;
+  transition result_dismissed:       completed | failed -> review;
+}

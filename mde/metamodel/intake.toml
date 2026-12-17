@@ -1,0 +1,168 @@
+# M2 metamodel for the Intake language.
+#
+# The MDE pipeline in tools/mde-gen loads this file to check M1 models
+# structurally (concepts, required attributes, list cardinalities, enum values)
+# and uses the enum tables below to generate Rust code. Semantic constraints
+# that cannot be expressed generically are named in each concept's
+# `constraints` list and implemented in src/validate.rs.
+
+metamodel = "intake"
+version = 1
+
+[[enum]]
+name = "FactKind"
+description = "Facts that the hand-written metadata extractor can provide."
+[[enum.values]]
+name = "make"
+label = "Camera make"
+value_type = "string"
+[[enum.values]]
+name = "model"
+label = "Camera model"
+value_type = "string"
+[[enum.values]]
+name = "date_time_original"
+label = "EXIF DateTimeOriginal"
+value_type = "date"
+[[enum.values]]
+name = "create_date"
+label = "EXIF DateTimeDigitized"
+value_type = "date"
+[[enum.values]]
+name = "modify_date"
+label = "EXIF DateTime"
+value_type = "date"
+[[enum.values]]
+name = "file_modified"
+label = "File modification time"
+value_type = "date"
+
+[[enum]]
+name = "ConflictPolicy"
+description = "How planned transfers treat a destination name that already exists."
+[[enum.values]]
+name = "skip_identical"
+label = "Skip identical"
+description = "Skip files already at the destination with identical content; rename collisions with different content"
+[[enum.values]]
+name = "rename"
+label = "Rename collisions"
+description = "Keep existing files and add a numeric suffix to colliding new files"
+[[enum.values]]
+name = "skip"
+label = "Skip existing"
+description = "Skip the file whenever its target name already exists"
+
+[[enum]]
+name = "DeleteMode"
+description = "Whether verified source files may be removed from the SD card."
+[[enum.values]]
+name = "keep"
+label = "Keep card intact"
+description = "Copy only; never remove files from the SD card"
+[[enum.values]]
+name = "delete_after_verify"
+label = "Delete after verify"
+description = "Remove a source file only after verification; remove verified identical duplicates"
+
+[[enum]]
+name = "Destination"
+description = "Logical roots understood by the runtime."
+[[enum.values]]
+name = "pictures"
+label = "Pictures"
+description = "The operating system's Pictures directory"
+
+[[enum]]
+name = "LayoutField"
+description = "Fields usable inside a folder-layout template."
+[[enum.values]]
+name = "camera"
+label = "Camera"
+formatter = "camera"
+[[enum.values]]
+name = "year"
+label = "Year"
+formatter = "year4"
+[[enum.values]]
+name = "month"
+label = "Month"
+formatter = "month2"
+[[enum.values]]
+name = "day"
+label = "Day"
+formatter = "day2"
+[[enum.values]]
+name = "date"
+label = "Date"
+formatter = "iso_date"
+
+[[concept]]
+name = "IntakeModel"
+description = "Root container for one SD-card intake configuration."
+attributes = [
+  { name = "package", type = "identifier", required = true },
+]
+contains = ["MediaKind", "MetadataPolicy", "Layout", "Defaults", "Workflow"]
+
+[[concept]]
+name = "MediaKind"
+description = "A class of supported image files, keyed by filename extension."
+attributes = [
+  { name = "name", type = "identifier", required = true },
+  { name = "extensions", type = "list", required = true, min_items = 1 },
+]
+constraints = ["unique-kind-names", "extension-syntax", "disjoint-extensions"]
+
+[[concept]]
+name = "MetadataPolicy"
+description = "Ordered resolution rules for camera identity and capture date."
+attributes = [
+  { name = "camera_sources", type = "list", required = true, min_items = 1, item_enum = "FactKind" },
+  { name = "camera_separator", type = "string", required = true },
+  { name = "camera_fallback", type = "string", required = true },
+  { name = "capture_date_sources", type = "list", required = true, min_items = 1, item_enum = "FactKind" },
+]
+constraints = ["camera-facts-are-strings", "date-facts-are-dates", "unique-fact-sources", "non-empty-separator-and-fallback"]
+
+[[concept]]
+name = "Layout"
+description = "A named folder-layout template made of field tokens and literal text."
+attributes = [
+  { name = "name", type = "identifier", required = true },
+  { name = "template", type = "template", required = true },
+]
+constraints = ["unique-layout-names", "safe-relative-template"]
+
+[[concept]]
+name = "Defaults"
+description = "Default destination, layout, staging folder and policies for a run."
+attributes = [
+  { name = "destination", type = "Destination", required = true },
+  { name = "layout", type = "reference", required = true, references = "Layout" },
+  { name = "conflict_policy", type = "ConflictPolicy", required = true },
+  { name = "delete_mode", type = "DeleteMode", required = true },
+  { name = "archive_dir", type = "string", required = true },
+]
+constraints = ["layout-reference-exists", "archive-dir-safe-component", "archive-dir-not-a-layout-component"]
+
+[[concept]]
+name = "Workflow"
+description = "Top-level intake phase machine."
+attributes = [
+  { name = "name", type = "identifier", required = true },
+  { name = "initial", type = "identifier", required = true },
+  { name = "phases", type = "list", required = true, min_items = 1 },
+]
+contains = ["Transition"]
+constraints = ["unique-phases", "initial-phase-declared", "unique-transition-per-event-and-source", "all-phases-reachable"]
+
+[[concept]]
+name = "Transition"
+description = "A labelled phase transition; one event may have several source phases."
+attributes = [
+  { name = "event", type = "identifier", required = true },
+  { name = "from", type = "list", required = true, min_items = 1, references = "Phase" },
+  { name = "to", type = "identifier", required = true, references = "Phase" },
+]
+constraints = ["phases-declared"]
