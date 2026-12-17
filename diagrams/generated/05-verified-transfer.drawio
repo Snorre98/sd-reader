@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net" agent="diagram-gen" version="24.0.0">
+  <diagram id="05-verified-transfer" name="Verified transfer pipeline">
+    <mxGraphModel dx="1520" dy="1200" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1520" pageHeight="1200" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="m0:start" value="&lt;b&gt;Confirm transfer&lt;/b&gt;&lt;br&gt;Review to Planning" style="ellipse;whiteSpace=wrap;html=1;fontSize=12;fillColor=#E7F6EC;strokeColor=#8BCB9F;fontColor=#1B1F24;" vertex="1" parent="1">
+          <mxGeometry x="620" y="50" width="240" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="m0:plan" value="&lt;b&gt;Build transfer plan&lt;/b&gt;&lt;br&gt;Layout target; reserve names&lt;br&gt;Inspect target, then _archive" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;fillColor=#EEF4FF;strokeColor=#9DB8F2;fontColor=#1B1F24;" vertex="1" parent="1">
+          <mxGeometry x="600" y="140" width="280" height="75" as="geometry"/>
+        </mxCell>
+        <mxCell id="m0:space" value="&lt;b&gt;Check free space&lt;/b&gt;&lt;br&gt;Needed bytes for planned copies" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;fillColor=#EEF4FF;strokeColor=#9DB8F2;fontColor=#1B1F24;" vertex="1" parent="1">
+          <mxGeometry x="610" y="250" width="260" height="65" as="geometry"/>
+        </mxCell>
+        <mxCell id="m0:ensure" value="&lt;b&gt;Ensure leaf _archive&lt;/b&gt;&lt;br&gt;Once per target folder&lt;br&gt;Failure reported, not fatal" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;fillColor=#EEF4FF;strokeColor=#9DB8F2;fontColor=#1B1F24;" vertex="1" parent="1">
+          <mxGeometry x="590" y="345" width="300" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="m0:action" value="&lt;b&gt;Planned action?&lt;/b&gt;" style="rhombus;perimeter=rhombusPerimeter;whiteSpace=wrap;html=1;fontSize=12;fillColor=#FFF6E0;strokeColor=#E8C36A;fontColor=#1B1F24;" vertex="1" parent="1">
+          <mxGeometry x="620" y="450" width="240" height="110" as="geometry"/>
+        </mxCell>
+        <mxCell id="m0:copy-stage" value="&lt;b&gt;Stage hidden .part file&lt;/b&gt;&lt;br&gt;.sd-reader-*.part sibling" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;fillColor=#EEF4FF;strokeColor=#9DB8F2;fontColor=#1B1F24;" vertex="1" parent="1">
+          <mxGeometry x="1010" y="450" width="280" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="m0:copy-verify" value="&lt;b&gt;Stream + verify&lt;/b&gt;&lt;br&gt;BLAKE3 while writing&lt;br&gt;Flush, fsync, re-hash" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;fillColor=#EEF4FF;strokeColor=#9DB8F2;fontColor=#1B1F24;" vertex="1" parent="1">
+          <mxGeometry x="1010" y="555" width="280" height="75" as="geometry"/>
+        </mxCell>
+        <mxCell id="m0:copy-publish" value="&lt;b&gt;Publish verified copy&lt;/b&gt;&lt;br&gt;Preserve mtime; atomic&lt;br&gt;no-clobber rename" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;fillColor=#EEF4FF;strokeColor=#9DB8F2;fontColor=#1B1F24;" vertex="1" parent="1">
+          <mxGeometry x="1010" y="660" width="280" height="75" as="geometry"/>
+        </mxCell>
+        <mxCell id="m0:skip" value="&lt;b&gt;Skip existing / archived&lt;/b&gt;&lt;br&gt;Never removes the source" style="shape=process;whiteSpace=wrap;html=1;fontSize=12;fillColor=#EEF4FF;strokeColor=#9DB8F2;fontColor=#1B1F24;" vertex="1" parent="1">
+          <mxGeometry x="80" y="470" width="270" height="75" as="geometry"/>
+        </mxCell>
+        <mxCell id="m0:delete-check" value="&lt;b&gt;Delete source?&lt;/b&gt;" style="rhombus;perimeter=rhombusPerimeter;whiteSpace=wrap;html=1;fontSize=12;fillColor=#FFF6E0;strokeColor=#E8C36A;fontColor=#1B1F24;" vertex="1" parent="1">
+          <mxGeometry x="610" y="690" width="250" height="110" as="geometry"/>
+        </mxCell>
+        <mxCell id="m0:delete" value="&lt;b&gt;Remove source&lt;/b&gt;&lt;br&gt;After verified content&lt;br&gt;Delete errors reported" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;fillColor=#EEF4FF;strokeColor=#9DB8F2;fontColor=#1B1F24;" vertex="1" parent="1">
+          <mxGeometry x="250" y="875" width="260" height="75" as="geometry"/>
+        </mxCell>
+        <mxCell id="m0:keep" value="&lt;b&gt;Keep source&lt;/b&gt;&lt;br&gt;Card left intact" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;fillColor=#EEF4FF;strokeColor=#9DB8F2;fontColor=#1B1F24;" vertex="1" parent="1">
+          <mxGeometry x="625" y="875" width="240" height="75" as="geometry"/>
+        </mxCell>
+        <mxCell id="m0:finish" value="&lt;b&gt;Report results&lt;/b&gt;&lt;br&gt;Per-file status + counts" style="ellipse;whiteSpace=wrap;html=1;fontSize=12;fillColor=#E7F6EC;strokeColor=#8BCB9F;fontColor=#1B1F24;" vertex="1" parent="1">
+          <mxGeometry x="590" y="1010" width="320" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="e:m0:confirmed" value="confirmed" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#8A94A6;fontColor=#5A626E;defaultLabelBackgroundColor=page;endArrow=classic;endFill=1;" edge="1" parent="1" source="m0:start" target="m0:plan">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e:m0:space" value="plan ready" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#8A94A6;fontColor=#5A626E;defaultLabelBackgroundColor=page;endArrow=classic;endFill=1;" edge="1" parent="1" source="m0:plan" target="m0:space">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e:m0:item" value="run item" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#8A94A6;fontColor=#5A626E;defaultLabelBackgroundColor=page;endArrow=classic;endFill=1;" edge="1" parent="1" source="m0:space" target="m0:ensure">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e:m0:action" value="next action" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#8A94A6;fontColor=#5A626E;defaultLabelBackgroundColor=page;endArrow=classic;endFill=1;" edge="1" parent="1" source="m0:ensure" target="m0:action">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e:m0:copy" value="Copy / renamed" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#8A94A6;fontColor=#5A626E;defaultLabelBackgroundColor=page;endArrow=classic;endFill=1;" edge="1" parent="1" source="m0:action" target="m0:copy-stage">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e:m0:stream" value="chunks" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#8A94A6;fontColor=#5A626E;defaultLabelBackgroundColor=page;endArrow=classic;endFill=1;" edge="1" parent="1" source="m0:copy-stage" target="m0:copy-verify">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e:m0:publish" value="digest matches" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#8A94A6;fontColor=#5A626E;defaultLabelBackgroundColor=page;endArrow=classic;endFill=1;" edge="1" parent="1" source="m0:copy-verify" target="m0:copy-publish">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e:m0:delete-check-copy" value="on success" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#8A94A6;fontColor=#5A626E;defaultLabelBackgroundColor=page;endArrow=classic;endFill=1;" edge="1" parent="1" source="m0:copy-publish" target="m0:delete-check">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e:m0:skip-existing" value="Skip existing / archived" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#8A94A6;fontColor=#5A626E;defaultLabelBackgroundColor=page;endArrow=classic;endFill=1;" edge="1" parent="1" source="m0:action" target="m0:skip">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e:m0:skip-identical" value="Skip identical" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#8A94A6;fontColor=#5A626E;defaultLabelBackgroundColor=page;endArrow=classic;endFill=1;" edge="1" parent="1" source="m0:action" target="m0:delete-check">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e:m0:delete" value="enabled" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#8A94A6;fontColor=#5A626E;defaultLabelBackgroundColor=page;endArrow=classic;endFill=1;" edge="1" parent="1" source="m0:delete-check" target="m0:delete">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e:m0:keep" value="disabled" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#8A94A6;fontColor=#5A626E;defaultLabelBackgroundColor=page;endArrow=classic;endFill=1;" edge="1" parent="1" source="m0:delete-check" target="m0:keep">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e:m0:skip-finish" value="record" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#8A94A6;fontColor=#5A626E;defaultLabelBackgroundColor=page;endArrow=classic;endFill=1;" edge="1" parent="1" source="m0:skip" target="m0:finish">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="215" y="1050"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e:m0:delete-finish" value="record" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#8A94A6;fontColor=#5A626E;defaultLabelBackgroundColor=page;endArrow=classic;endFill=1;" edge="1" parent="1" source="m0:delete" target="m0:finish">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="380" y="1000"/>
+              <mxPoint x="610" y="1000"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e:m0:keep-finish" value="record" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#8A94A6;fontColor=#5A626E;defaultLabelBackgroundColor=page;endArrow=classic;endFill=1;" edge="1" parent="1" source="m0:keep" target="m0:finish">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="_title" value="&lt;b&gt;Verified transfer pipeline&lt;/b&gt; · M0 (runtime behaviour) level" style="text;html=1;align=left;verticalAlign=middle;fontSize=16;fontStyle=1;fontColor=#1B1F24;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="40" y="14" width="1440" height="28" as="geometry"/>
+        </mxCell>
+        <mxCell id="_provenance" value="Generated by tools/diagram-gen from src/app.rs, src/worker.rs, src/plan.rs, src/transfer.rs, README.md. DO NOT EDIT." style="text;html=1;align=left;verticalAlign=middle;fontSize=11;fontColor=#5A626E;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="40" y="1168" width="1440" height="22" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

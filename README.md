@@ -53,6 +53,35 @@ after-the-fact sketch.
 Runtime dependencies are all pure Rust/Cargo crates; no `exiftool` or other
 external programs are required.
 
+## Installation
+
+### One-command install & upgrade (Linux + macOS)
+
+```sh
+./install.sh
+```
+
+`./install.sh` is idempotent (safe for fresh setup and upgrades):
+
+1. Checks that the platform is Linux or macOS and that `cargo`/`rustc` are
+   available (including `~/.cargo/bin` if it is not yet on `PATH`).
+2. Builds the release binary with `cargo build --release --locked --bin sd-reader`.
+3. Atomically installs `~/.local/bin/sd-reader` and verifies it with `--version`.
+
+Options:
+
+```text
+--bin-dir <dir>   Install somewhere other than ~/.local/bin
+--uninstall       Remove the installed binary; photos and the checkout are untouched
+-h, --help        Show usage
+```
+
+`SD_READER_BIN_DIR` and `SD_READER_TARGET_DIR` override the default install and
+Cargo target directories. sd-reader is a foreground TUI with no daemon, service,
+database, or config file, so none are installed. Re-running `./install.sh`
+replaces the binary; `./install.sh --uninstall` removes only
+`<bin-dir>/sd-reader` and never touches your Pictures folder.
+
 ## Running
 
 ```sh
@@ -241,12 +270,49 @@ Hand-written modules cover mount discovery, EXIF extraction, template parsing,
 conflict planning, the copy/verify engine, worker threads and the Ratatui UI.
 See [`mde/README.md`](mde/README.md) for the metamodel and generation details.
 
+## Diagrams
+
+Five generated draw.io views cover system context, runtime components, the M2
+metamodel, the M1 model, and the M0 verified-transfer pipeline. They are derived
+from the models, runtime source, and curated source-anchored specs. PNG exports
+of all five views are shown below.
+
+### System context
+
+![sd-reader in context](diagrams/exports/01-context.png)
+
+### Runtime components
+
+![sd-reader runtime components](diagrams/exports/02-components.png)
+
+### M2 — Intake metamodel
+
+![Intake metamodel](diagrams/exports/03-intake-metamodel.png)
+
+### M1 — sd-reader Intake model
+
+![sd-reader Intake model](diagrams/exports/04-sd-reader-model.png)
+
+### M0 — Verified transfer pipeline
+
+![Verified transfer pipeline](diagrams/exports/05-verified-transfer.png)
+
+```sh
+cargo run -p diagram-gen -- generate   # rebuild diagrams/data and diagrams/generated
+cargo run -p diagram-gen -- verify     # drift gate
+```
+
+See [`diagrams/README.md`](diagrams/README.md) for the view catalogue, layout
+rules, exclusions, and validation gates.
+
 ## Tests
 
 ```sh
 cargo test --workspace
 cargo clippy --workspace --all-targets -- -D warnings
 cargo run -p mde-gen -- verify
+cargo run -p diagram-gen -- verify
+bash tools/install-test.sh               # hermetic installer test
 ```
 
 - `tools/mde-gen/tests/pipeline.rs` covers parser/validator rejection cases,
@@ -258,8 +324,11 @@ cargo run -p mde-gen -- verify
   atomic copying, mtime preservation, cancellation cleanup, delete safety, space
   checks, worker events, workflow transitions and TUI rendering with
   `TestBackend`.
-- `.github/workflows/ci.yml` runs verification, clippy and tests on both
-  `ubuntu-latest` and `macos-latest`.
+- `tools/install-test.sh` runs a syntax check, fresh install, idempotent
+  upgrade, and uninstall against temporary directories without touching user
+  photos or services.
+- `.github/workflows/ci.yml` runs code and diagram verification, clippy, tests,
+  and the installer test on both `ubuntu-latest` and `macos-latest`.
 
 ## Limitations and out of scope
 
@@ -283,7 +352,16 @@ cargo run -p mde-gen -- verify
 ## Repository layout
 
 ```text
-Cargo.toml                     workspace: sd-reader + tools/mde-gen
+Cargo.toml                     workspace: sd-reader + tools/mde-gen + tools/diagram-gen
+install.sh                     one-command build, install, upgrade, and uninstall
+diagrams/
+  manifest.json                view catalogue and metadata
+  specs/                       curated source-anchored semantic specs
+  layout/                      coordinates and style roles keyed by semantic IDs
+  data/                        generated semantic view data
+  generated/                   generated draw.io files
+  exports/                     PNG snapshots embedded in this README
+  README.md                    diagram pipeline and validation gates
 src/
   generated/                   checked-in model-generated Rust
   app.rs                       UI state, commands, generated workflow usage
@@ -301,6 +379,8 @@ mde/
   models/sd-reader.intake      M1 model
   README.md                    modeling and generation notes
 tools/mde-gen/                 Rust MDE validator/generator/verify CLI
+tools/diagram-gen/             deterministic draw.io generator/verify CLI
+tools/install-test.sh          hermetic installer test suite
 tests/fixtures/sony_exif.jpg   tiny EXIF fixture for tests
 Makefile                       convenience targets
 ```

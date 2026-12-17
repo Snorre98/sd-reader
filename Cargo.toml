@@ -1,5 +1,5 @@
 [workspace]
-members = ["tools/mde-gen"]
+members = ["tools/mde-gen", "tools/diagram-gen"]
 default-members = ["."]
 resolver = "3"
 

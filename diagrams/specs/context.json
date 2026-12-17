@@ -1,0 +1,133 @@
+{
+  "view_id": "01-context",
+  "title": "sd-reader in context",
+  "level": "System context",
+  "question": "Who and what does sd-reader exchange data with, and what stays outside its responsibility?",
+  "source_refs": [
+    "README.md#Highlights",
+    "README.md#Requirements",
+    "README.md#Staging folders",
+    "src/discover.rs#discover_sources",
+    "src/plan.rs#build_plan",
+    "src/transfer.rs#execute_plan"
+  ],
+  "notes": [
+    "sd-reader does not mount, unmount, or eject cards; mounted DCIM paths come from the operating system."
+  ],
+  "nodes": [
+    {
+      "id": "ctx:user",
+      "kind": "actor",
+      "label": "Photographer",
+      "stereotype": "person",
+      "details": [
+        "Terminal user"
+      ],
+      "source_ref": "README.md#Keys"
+    },
+    {
+      "id": "ctx:os",
+      "kind": "external_system",
+      "label": "OS mount services",
+      "details": [
+        "Exposes mounted DCIM paths",
+        "Mount/eject stays manual"
+      ],
+      "source_ref": "README.md#Requirements"
+    },
+    {
+      "id": "ctx:sd-reader",
+      "kind": "system",
+      "label": "sd-reader",
+      "details": [
+        "Rust + Ratatui TUI",
+        "Local foreground process"
+      ],
+      "source_ref": "README.md#Highlights"
+    },
+    {
+      "id": "ctx:sd-card",
+      "kind": "datastore",
+      "label": "Mounted SD card",
+      "details": [
+        "DCIM photos + EXIF",
+        "Read-only by default"
+      ],
+      "source_ref": "README.md#Highlights"
+    },
+    {
+      "id": "ctx:pictures",
+      "kind": "datastore",
+      "label": "OS Pictures library",
+      "details": [
+        "Camera / date folders",
+        "Leaf _archive staging"
+      ],
+      "source_ref": "README.md#Staging folders"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e:ctx:user-keys",
+      "source": "ctx:user",
+      "target": "ctx:sd-reader",
+      "kind": "flow",
+      "label": "keys + confirmation",
+      "source_ref": "README.md#Keys"
+    },
+    {
+      "id": "e:ctx:user-results",
+      "source": "ctx:sd-reader",
+      "target": "ctx:user",
+      "kind": "data",
+      "label": "review + results",
+      "source_ref": "README.md#Highlights"
+    },
+    {
+      "id": "e:ctx:os-mounts",
+      "source": "ctx:os",
+      "target": "ctx:sd-reader",
+      "kind": "dependency",
+      "label": "mounted DCIM paths",
+      "source_ref": "src/discover.rs#discover_sources"
+    },
+    {
+      "id": "e:ctx:card-read",
+      "source": "ctx:sd-card",
+      "target": "ctx:sd-reader",
+      "kind": "data",
+      "label": "photos + EXIF",
+      "source_ref": "src/worker.rs#scan_directory"
+    },
+    {
+      "id": "e:ctx:card-delete",
+      "source": "ctx:sd-reader",
+      "target": "ctx:sd-card",
+      "kind": "optional",
+      "label": "delete verified sources (opt-in)",
+      "source_ref": "README.md#Conflict and delete policies"
+    },
+    {
+      "id": "e:ctx:pictures-read",
+      "source": "ctx:pictures",
+      "target": "ctx:sd-reader",
+      "kind": "data",
+      "label": "existing files + _archive",
+      "source_ref": "src/plan.rs#build_plan"
+    },
+    {
+      "id": "e:ctx:pictures-write",
+      "source": "ctx:sd-reader",
+      "target": "ctx:pictures",
+      "kind": "data",
+      "label": "verified copies + _archive",
+      "source_ref": "src/transfer.rs#execute_plan"
+    }
+  ],
+  "excluded": [
+    {
+      "source_id": "ctx:mount-operations",
+      "reason": "sd-reader does not mount, unmount, or eject cards; those operations stay with the OS."
+    }
+  ]
+}

@@ -1,0 +1,177 @@
+{
+  "view_id": "03-intake-metamodel",
+  "theme": "calm",
+  "page": {
+    "width": 1900,
+    "height": 1060
+  },
+  "containers": {
+    "pkg:intake": {
+      "x": 40,
+      "y": 70,
+      "width": 1820,
+      "height": 940,
+      "role": "container"
+    }
+  },
+  "vertices": {
+    "m2:concept:IntakeModel": {
+      "x": 730,
+      "y": 30,
+      "width": 320,
+      "height": 95,
+      "role": "step"
+    },
+    "m2:concept:MediaKind": {
+      "x": 30,
+      "y": 190,
+      "width": 230,
+      "height": 110,
+      "role": "step"
+    },
+    "m2:concept:MetadataPolicy": {
+      "x": 300,
+      "y": 175,
+      "width": 270,
+      "height": 145,
+      "role": "step"
+    },
+    "m2:concept:Layout": {
+      "x": 600,
+      "y": 190,
+      "width": 230,
+      "height": 110,
+      "role": "step"
+    },
+    "m2:concept:Defaults": {
+      "x": 930,
+      "y": 170,
+      "width": 300,
+      "height": 155,
+      "role": "step"
+    },
+    "m2:concept:Workflow": {
+      "x": 1230,
+      "y": 190,
+      "width": 280,
+      "height": 115,
+      "role": "step"
+    },
+    "m2:concept:Transition": {
+      "x": 1240,
+      "y": 360,
+      "width": 260,
+      "height": 115,
+      "role": "step"
+    },
+    "m2:enum:FactKind": {
+      "x": 50,
+      "y": 560,
+      "width": 260,
+      "height": 200,
+      "role": "data"
+    },
+    "m2:enum:LayoutField": {
+      "x": 360,
+      "y": 560,
+      "width": 340,
+      "height": 175,
+      "role": "data"
+    },
+    "m2:enum:ConflictPolicy": {
+      "x": 760,
+      "y": 560,
+      "width": 250,
+      "height": 130,
+      "role": "data"
+    },
+    "m2:enum:DeleteMode": {
+      "x": 1050,
+      "y": 560,
+      "width": 230,
+      "height": 115,
+      "role": "data"
+    },
+    "m2:enum:Destination": {
+      "x": 1310,
+      "y": 560,
+      "width": 210,
+      "height": 100,
+      "role": "data"
+    }
+  },
+  "edges": {
+    "e:m2:MetadataPolicy-FactKind-camera_sources": {
+      "waypoints": [
+        {
+          "x": 410,
+          "y": 430
+        },
+        {
+          "x": 180,
+          "y": 430
+        }
+      ]
+    },
+    "e:m2:MetadataPolicy-FactKind-capture_date_sources": {
+      "waypoints": [
+        {
+          "x": 470,
+          "y": 500
+        },
+        {
+          "x": 250,
+          "y": 500
+        }
+      ]
+    },
+    "e:m2:Defaults-Layout-layout": {
+      "waypoints": [
+        {
+          "x": 880,
+          "y": 250
+        }
+      ]
+    },
+    "e:m2:Defaults-ConflictPolicy-conflict_policy": {
+      "waypoints": [
+        {
+          "x": 990,
+          "y": 480
+        },
+        {
+          "x": 885,
+          "y": 480
+        }
+      ]
+    },
+    "e:m2:Defaults-DeleteMode-delete_mode": {
+      "waypoints": [
+        {
+          "x": 1120,
+          "y": 470
+        }
+      ]
+    },
+    "e:m2:Defaults-Destination-destination": {
+      "waypoints": [
+        {
+          "x": 1440,
+          "y": 490
+        }
+      ]
+    },
+    "e:m2:Layout-LayoutField-template": {
+      "waypoints": [
+        {
+          "x": 715,
+          "y": 440
+        },
+        {
+          "x": 530,
+          "y": 440
+        }
+      ]
+    }
+  }
+}

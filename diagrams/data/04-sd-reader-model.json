@@ -1,0 +1,205 @@
+{
+  "view_id": "04-sd-reader-model",
+  "title": "sd-reader Intake model",
+  "level": "M1 (application model)",
+  "question": "What concrete intake policy does the sd-reader instance configure?",
+  "source_refs": [
+    "mde/models/sd-reader.intake",
+    "mde/metamodel/intake.toml"
+  ],
+  "containers": [
+    {
+      "id": "m1:package:sd_reader",
+      "label": "package sd_reader",
+      "kind": "package"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "m1:sd_reader",
+      "kind": "instance",
+      "label": "sd_reader",
+      "stereotype": "«IntakeModel»",
+      "details": [
+        "package sd_reader"
+      ],
+      "container": "m1:package:sd_reader",
+      "source_ref": "mde/models/sd-reader.intake#package sd_reader"
+    },
+    {
+      "id": "m1:sd_reader/media/jpeg",
+      "kind": "instance",
+      "label": "jpeg",
+      "stereotype": "«MediaKind»",
+      "details": [
+        "extensions: jpg, jpeg"
+      ],
+      "container": "m1:package:sd_reader",
+      "source_ref": "mde/models/sd-reader.intake#media jpeg"
+    },
+    {
+      "id": "m1:sd_reader/media/heif",
+      "kind": "instance",
+      "label": "heif",
+      "stereotype": "«MediaKind»",
+      "details": [
+        "extensions: heic, heif"
+      ],
+      "container": "m1:package:sd_reader",
+      "source_ref": "mde/models/sd-reader.intake#media heif"
+    },
+    {
+      "id": "m1:sd_reader/media/tiff",
+      "kind": "instance",
+      "label": "tiff",
+      "stereotype": "«MediaKind»",
+      "details": [
+        "extensions: tif, tiff"
+      ],
+      "container": "m1:package:sd_reader",
+      "source_ref": "mde/models/sd-reader.intake#media tiff"
+    },
+    {
+      "id": "m1:sd_reader/media/raw",
+      "kind": "instance",
+      "label": "raw",
+      "stereotype": "«MediaKind»",
+      "details": [
+        "extensions: arw, cr2, cr3, nef, dng, raf, orf, rw2"
+      ],
+      "container": "m1:package:sd_reader",
+      "source_ref": "mde/models/sd-reader.intake#media raw"
+    },
+    {
+      "id": "m1:sd_reader/metadata",
+      "kind": "instance",
+      "label": "MetadataPolicy",
+      "stereotype": "«MetadataPolicy»",
+      "details": [
+        "camera: combine make, model · sep \" \" · fallback \"Unknown Camera\"",
+        "capture_date: priority date_time_original > create_date > modify_date > file_modified"
+      ],
+      "container": "m1:package:sd_reader",
+      "source_ref": "mde/models/sd-reader.intake#metadata {"
+    },
+    {
+      "id": "m1:sd_reader/layout/camera_year_date",
+      "kind": "instance",
+      "label": "camera_year_date",
+      "stereotype": "«Layout»",
+      "details": [
+        "template = \"{camera}/{year}/{date}\""
+      ],
+      "container": "m1:package:sd_reader",
+      "source_ref": "mde/models/sd-reader.intake#layout camera_year_date"
+    },
+    {
+      "id": "m1:sd_reader/defaults",
+      "kind": "instance",
+      "label": "Defaults",
+      "stereotype": "«Defaults»",
+      "details": [
+        "destination: pictures",
+        "layout: camera_year_date",
+        "conflict_policy: skip_identical",
+        "delete_mode: keep",
+        "archive_dir: \"_archive\""
+      ],
+      "container": "m1:package:sd_reader",
+      "source_ref": "mde/models/sd-reader.intake#defaults {"
+    },
+    {
+      "id": "m1:sd_reader/workflow/intake",
+      "kind": "instance",
+      "label": "intake",
+      "stereotype": "«Workflow»",
+      "details": [
+        "initial: idle",
+        "phases: idle, scanning, review, planning, copying, completed, failed",
+        "transitions: 12 event rules (see mde/README.md)"
+      ],
+      "container": "m1:package:sd_reader",
+      "source_ref": "mde/models/sd-reader.intake#workflow intake"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e:m1:sd_reader-defaults-layout",
+      "source": "m1:sd_reader/defaults",
+      "target": "m1:sd_reader/layout/camera_year_date",
+      "kind": "association",
+      "label": "layout reference",
+      "source_ref": "mde/models/sd-reader.intake#layout camera_year_date;"
+    },
+    {
+      "id": "e:m1:sd_reader-contains-jpeg",
+      "source": "m1:sd_reader",
+      "target": "m1:sd_reader/media/jpeg",
+      "kind": "composition",
+      "label": "",
+      "source_ref": "mde/models/sd-reader.intake#media jpeg"
+    },
+    {
+      "id": "e:m1:sd_reader-contains-heif",
+      "source": "m1:sd_reader",
+      "target": "m1:sd_reader/media/heif",
+      "kind": "composition",
+      "label": "",
+      "source_ref": "mde/models/sd-reader.intake#media heif"
+    },
+    {
+      "id": "e:m1:sd_reader-contains-tiff",
+      "source": "m1:sd_reader",
+      "target": "m1:sd_reader/media/tiff",
+      "kind": "composition",
+      "label": "",
+      "source_ref": "mde/models/sd-reader.intake#media tiff"
+    },
+    {
+      "id": "e:m1:sd_reader-contains-raw",
+      "source": "m1:sd_reader",
+      "target": "m1:sd_reader/media/raw",
+      "kind": "composition",
+      "label": "",
+      "source_ref": "mde/models/sd-reader.intake#media raw"
+    },
+    {
+      "id": "e:m1:sd_reader-contains-metadata",
+      "source": "m1:sd_reader",
+      "target": "m1:sd_reader/metadata",
+      "kind": "composition",
+      "label": "",
+      "source_ref": "mde/models/sd-reader.intake#metadata {"
+    },
+    {
+      "id": "e:m1:sd_reader-contains-camera_year_date",
+      "source": "m1:sd_reader",
+      "target": "m1:sd_reader/layout/camera_year_date",
+      "kind": "composition",
+      "label": "",
+      "source_ref": "mde/models/sd-reader.intake#layout camera_year_date"
+    },
+    {
+      "id": "e:m1:sd_reader-contains-defaults",
+      "source": "m1:sd_reader",
+      "target": "m1:sd_reader/defaults",
+      "kind": "composition",
+      "label": "",
+      "source_ref": "mde/models/sd-reader.intake#defaults {"
+    },
+    {
+      "id": "e:m1:sd_reader-contains-intake",
+      "source": "m1:sd_reader",
+      "target": "m1:sd_reader/workflow/intake",
+      "kind": "composition",
+      "label": "",
+      "source_ref": "mde/models/sd-reader.intake#workflow intake"
+    }
+  ],
+  "excluded": [
+    {
+      "source_id": "m1:workflow/transitions",
+      "reason": "Individual workflow transitions are behaviour detail shown in mde/README.md; this view is the M1 configuration overview."
+    }
+  ]
+}

@@ -1,0 +1,136 @@
+{
+  "view_id": "01-context",
+  "theme": "calm",
+  "page": {
+    "width": 1480,
+    "height": 700
+  },
+  "containers": {},
+  "vertices": {
+    "ctx:os": {
+      "x": 40,
+      "y": 80,
+      "width": 220,
+      "height": 80,
+      "role": "external"
+    },
+    "ctx:user": {
+      "x": 40,
+      "y": 280,
+      "width": 180,
+      "height": 100,
+      "role": "external"
+    },
+    "ctx:sd-reader": {
+      "x": 560,
+      "y": 250,
+      "width": 280,
+      "height": 130,
+      "role": "step"
+    },
+    "ctx:sd-card": {
+      "x": 1100,
+      "y": 100,
+      "width": 250,
+      "height": 90,
+      "role": "external"
+    },
+    "ctx:pictures": {
+      "x": 1100,
+      "y": 390,
+      "width": 250,
+      "height": 90,
+      "role": "data"
+    }
+  },
+  "edges": {
+    "e:ctx:user-keys": {
+      "waypoints": [
+        {
+          "x": 400,
+          "y": 295
+        }
+      ]
+    },
+    "e:ctx:user-results": {
+      "waypoints": [
+        {
+          "x": 400,
+          "y": 365
+        },
+        {
+          "x": 300,
+          "y": 365
+        }
+      ]
+    },
+    "e:ctx:os-mounts": {
+      "waypoints": [
+        {
+          "x": 450,
+          "y": 120
+        },
+        {
+          "x": 450,
+          "y": 225
+        },
+        {
+          "x": 620,
+          "y": 225
+        }
+      ]
+    },
+    "e:ctx:card-read": {
+      "waypoints": [
+        {
+          "x": 980,
+          "y": 145
+        },
+        {
+          "x": 980,
+          "y": 215
+        },
+        {
+          "x": 700,
+          "y": 215
+        }
+      ]
+    },
+    "e:ctx:card-delete": {
+      "waypoints": [
+        {
+          "x": 1000,
+          "y": 355
+        },
+        {
+          "x": 1310,
+          "y": 355
+        }
+      ]
+    },
+    "e:ctx:pictures-read": {
+      "waypoints": [
+        {
+          "x": 950,
+          "y": 435
+        },
+        {
+          "x": 700,
+          "y": 435
+        }
+      ]
+    },
+    "e:ctx:pictures-write": {
+      "waypoints": [
+        {
+          "x": 1000,
+          "y": 320
+        },
+        {
+          "x": 1180,
+          "y": 320
+        }
+      ]
+    }
+  }
+}

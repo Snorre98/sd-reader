@@ -1,4 +1,4 @@
-.PHONY: build run test clippy mde-check mde-generate mde-verify ci
+.PHONY: build run test clippy mde-check mde-generate mde-verify diagrams-generate diagrams-verify install install-test ci
 
 build:
 	cargo build
@@ -21,4 +21,16 @@ mde-generate:
 mde-verify:
 	cargo run -p mde-gen -- verify
 
-ci: mde-verify clippy test
+diagrams-generate:
+	cargo run -p diagram-gen -- generate
+
+diagrams-verify:
+	cargo run -p diagram-gen -- verify
+
+install:
+	./install.sh
+
+install-test:
+	bash tools/install-test.sh
+
+ci: mde-verify diagrams-verify clippy test

@@ -1,0 +1,275 @@
+{
+  "view_id": "05-verified-transfer",
+  "title": "Verified transfer pipeline",
+  "level": "M0 (runtime behaviour)",
+  "question": "How does a confirmed transfer preserve data safety from card to Pictures?",
+  "source_refs": [
+    "src/app.rs#start_transfer",
+    "src/worker.rs#spawn_transfer",
+    "src/plan.rs#build_plan",
+    "src/transfer.rs#copy_verified",
+    "src/transfer.rs#execute_plan",
+    "README.md#Safe by default"
+  ],
+  "notes": [
+    "The diagram shows one planned item; execute_plan repeats this flow for each item in the plan."
+  ],
+  "nodes": [
+    {
+      "id": "m0:start",
+      "kind": "start",
+      "label": "Confirm transfer",
+      "details": [
+        "Review to Planning"
+      ],
+      "source_ref": "src/app.rs#start_transfer"
+    },
+    {
+      "id": "m0:plan",
+      "kind": "process",
+      "label": "Build transfer plan",
+      "details": [
+        "Layout target; reserve names",
+        "Inspect target, then _archive"
+      ],
+      "source_ref": "src/plan.rs#build_plan"
+    },
+    {
+      "id": "m0:space",
+      "kind": "process",
+      "label": "Check free space",
+      "details": [
+        "Needed bytes for planned copies"
+      ],
+      "source_ref": "src/transfer.rs#ensure_space_for_plan"
+    },
+    {
+      "id": "m0:ensure",
+      "kind": "process",
+      "label": "Ensure leaf _archive",
+      "details": [
+        "Once per target folder",
+        "Failure reported, not fatal"
+      ],
+      "source_ref": "src/transfer.rs#ensure_archive_dir"
+    },
+    {
+      "id": "m0:action",
+      "kind": "decision",
+      "label": "Planned action?",
+      "source_ref": "src/plan.rs#ActionKind"
+    },
+    {
+      "id": "m0:copy-stage",
+      "kind": "process",
+      "label": "Stage hidden .part file",
+      "details": [
+        ".sd-reader-*.part sibling"
+      ],
+      "source_ref": "src/transfer.rs#TEMP_PREFIX"
+    },
+    {
+      "id": "m0:copy-verify",
+      "kind": "process",
+      "label": "Stream + verify",
+      "details": [
+        "BLAKE3 while writing",
+        "Flush, fsync, re-hash"
+      ],
+      "source_ref": "src/transfer.rs#sync_all"
+    },
+    {
+      "id": "m0:copy-publish",
+      "kind": "process",
+      "label": "Publish verified copy",
+      "details": [
+        "Preserve mtime; atomic",
+        "no-clobber rename"
+      ],
+      "source_ref": "src/transfer.rs#persist_noclobber"
+    },
+    {
+      "id": "m0:skip",
+      "kind": "skip",
+      "label": "Skip existing / archived",
+      "details": [
+        "Never removes the source"
+      ],
+      "source_ref": "src/transfer.rs#ActionKind::SkipArchived"
+    },
+    {
+      "id": "m0:delete-check",
+      "kind": "decision",
+      "label": "Delete source?",
+      "source_ref": "src/plan.rs#delete_source"
+    },
+    {
+      "id": "m0:delete",
+      "kind": "process",
+      "label": "Remove source",
+      "details": [
+        "After verified content",
+        "Delete errors reported"
+      ],
+      "source_ref": "src/transfer.rs#delete_source_after_copy"
+    },
+    {
+      "id": "m0:keep",
+      "kind": "process",
+      "label": "Keep source",
+      "details": [
+        "Card left intact"
+      ],
+      "source_ref": "README.md#Safe by default"
+    },
+    {
+      "id": "m0:finish",
+      "kind": "end",
+      "label": "Report results",
+      "details": [
+        "Per-file status + counts"
+      ],
+      "source_ref": "src/transfer.rs#pub struct ExecutionSummary"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e:m0:confirmed",
+      "source": "m0:start",
+      "target": "m0:plan",
+      "kind": "flow",
+      "label": "confirmed",
+      "source_ref": "src/app.rs#PhaseEvent::TransferConfirmed"
+    },
+    {
+      "id": "e:m0:space",
+      "source": "m0:plan",
+      "target": "m0:space",
+      "kind": "flow",
+      "label": "plan ready",
+      "source_ref": "src/worker.rs#ensure_space_for_plan"
+    },
+    {
+      "id": "e:m0:item",
+      "source": "m0:space",
+      "target": "m0:ensure",
+      "kind": "flow",
+      "label": "run item",
+      "source_ref": "src/worker.rs#execute_plan"
+    },
+    {
+      "id": "e:m0:action",
+      "source": "m0:ensure",
+      "target": "m0:action",
+      "kind": "flow",
+      "label": "next action",
+      "source_ref": "src/transfer.rs#match item.action"
+    },
+    {
+      "id": "e:m0:copy",
+      "source": "m0:action",
+      "target": "m0:copy-stage",
+      "kind": "flow",
+      "label": "Copy / renamed",
+      "source_ref": "src/transfer.rs#ActionKind::Copy"
+    },
+    {
+      "id": "e:m0:stream",
+      "source": "m0:copy-stage",
+      "target": "m0:copy-verify",
+      "kind": "flow",
+      "label": "chunks",
+      "source_ref": "src/transfer.rs#copy_verified"
+    },
+    {
+      "id": "e:m0:publish",
+      "source": "m0:copy-verify",
+      "target": "m0:copy-publish",
+      "kind": "flow",
+      "label": "digest matches",
+      "source_ref": "src/transfer.rs#persist_noclobber"
+    },
+    {
+      "id": "e:m0:delete-check-copy",
+      "source": "m0:copy-publish",
+      "target": "m0:delete-check",
+      "kind": "flow",
+      "label": "on success",
+      "source_ref": "src/transfer.rs#item.delete_source"
+    },
+    {
+      "id": "e:m0:skip-existing",
+      "source": "m0:action",
+      "target": "m0:skip",
+      "kind": "flow",
+      "label": "Skip existing / archived",
+      "source_ref": "src/transfer.rs#ActionKind::SkipExisting"
+    },
+    {
+      "id": "e:m0:skip-identical",
+      "source": "m0:action",
+      "target": "m0:delete-check",
+      "kind": "flow",
+      "label": "Skip identical",
+      "source_ref": "src/transfer.rs#ActionKind::SkipIdentical"
+    },
+    {
+      "id": "e:m0:delete",
+      "source": "m0:delete-check",
+      "target": "m0:delete",
+      "kind": "flow",
+      "label": "enabled",
+      "source_ref": "src/plan.rs#delete_source"
+    },
+    {
+      "id": "e:m0:keep",
+      "source": "m0:delete-check",
+      "target": "m0:keep",
+      "kind": "flow",
+      "label": "disabled",
+      "source_ref": "README.md#Safe by default"
+    },
+    {
+      "id": "e:m0:skip-finish",
+      "source": "m0:skip",
+      "target": "m0:finish",
+      "kind": "flow",
+      "label": "record",
+      "source_ref": "src/transfer.rs#record_result"
+    },
+    {
+      "id": "e:m0:delete-finish",
+      "source": "m0:delete",
+      "target": "m0:finish",
+      "kind": "flow",
+      "label": "record",
+      "source_ref": "src/transfer.rs#record_result"
+    },
+    {
+      "id": "e:m0:keep-finish",
+      "source": "m0:keep",
+      "target": "m0:finish",
+      "kind": "flow",
+      "label": "record",
+      "source_ref": "src/transfer.rs#record_result"
+    }
+  ],
+  "excluded": [
+    {
+      "source_id": "m0:cancellation",
+      "reason": "Cooperative cancellation and removal of the hidden .part file are cross-cutting error handling, not part of the happy-path per-item flow."
+    },
+    {
+      "source_id": "m0:archive-matching",
+      "reason": "Archive lookup details (size first, BLAKE3, hidden/symlink filtering) are summarised by the plan step and covered by tests."
+    },
+    {
+      "source_id": "m0:loop",
+      "reason": "The per-item loop is shown once; execute_plan repeats it for every planned item."
+    },
+    {
+      "source_id": "m0:free-space-calculation",
+      "reason": "Filesystem probing and ancestor lookup are implementation detail of the free-space check."
+    }
+  ]
+}

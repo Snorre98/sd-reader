@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net" agent="diagram-gen" version="24.0.0">
+  <diagram id="04-sd-reader-model" name="sd-reader Intake model">
+    <mxGraphModel dx="1900" dy="760" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1900" pageHeight="760" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="m1:package:sd_reader" value="package sd_reader" style="swimlane;startSize=28;container=1;collapsible=0;horizontal=1;html=1;whiteSpace=wrap;fillColor=#F7F8FA;strokeColor=#D5DAE1;fontColor=#1B1F24;fontStyle=1;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="40" y="70" width="1820" height="600" as="geometry"/>
+        </mxCell>
+        <mxCell id="m1:sd_reader" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;b&gt;sd_reader&lt;/b&gt;&lt;/p&gt;&lt;p style=&quot;margin:0px;text-align:center;font-style:italic;&quot;&gt;«IntakeModel»&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:4px;text-align:left;&quot;&gt;package sd_reader&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;fontSize=12;fontFamily=Helvetica;html=1;whiteSpace=wrap;fillColor=#EEF4FF;strokeColor=#9DB8F2;fontColor=#1B1F24;" vertex="1" parent="m1:package:sd_reader">
+          <mxGeometry x="760" y="30" width="320" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="m1:sd_reader/media/jpeg" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;b&gt;jpeg&lt;/b&gt;&lt;/p&gt;&lt;p style=&quot;margin:0px;text-align:center;font-style:italic;&quot;&gt;«MediaKind»&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:4px;text-align:left;&quot;&gt;extensions: jpg, jpeg&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;fontSize=12;fontFamily=Helvetica;html=1;whiteSpace=wrap;fillColor=#EEF4FF;strokeColor=#9DB8F2;fontColor=#1B1F24;" vertex="1" parent="m1:package:sd_reader">
+          <mxGeometry x="30" y="180" width="200" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="m1:sd_reader/media/heif" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;b&gt;heif&lt;/b&gt;&lt;/p&gt;&lt;p style=&quot;margin:0px;text-align:center;font-style:italic;&quot;&gt;«MediaKind»&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:4px;text-align:left;&quot;&gt;extensions: heic, heif&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;fontSize=12;fontFamily=Helvetica;html=1;whiteSpace=wrap;fillColor=#EEF4FF;strokeColor=#9DB8F2;fontColor=#1B1F24;" vertex="1" parent="m1:package:sd_reader">
+          <mxGeometry x="250" y="180" width="200" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="m1:sd_reader/media/tiff" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;b&gt;tiff&lt;/b&gt;&lt;/p&gt;&lt;p style=&quot;margin:0px;text-align:center;font-style:italic;&quot;&gt;«MediaKind»&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:4px;text-align:left;&quot;&gt;extensions: tif, tiff&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;fontSize=12;fontFamily=Helvetica;html=1;whiteSpace=wrap;fillColor=#EEF4FF;strokeColor=#9DB8F2;fontColor=#1B1F24;" vertex="1" parent="m1:package:sd_reader">
+          <mxGeometry x="470" y="180" width="200" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="m1:sd_reader/media/raw" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;b&gt;raw&lt;/b&gt;&lt;/p&gt;&lt;p style=&quot;margin:0px;text-align:center;font-style:italic;&quot;&gt;«MediaKind»&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:4px;text-align:left;&quot;&gt;extensions: arw, cr2, cr3, nef, dng, raf, orf, rw2&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;fontSize=12;fontFamily=Helvetica;html=1;whiteSpace=wrap;fillColor=#EEF4FF;strokeColor=#9DB8F2;fontColor=#1B1F24;" vertex="1" parent="m1:package:sd_reader">
+          <mxGeometry x="690" y="180" width="230" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="m1:sd_reader/metadata" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;b&gt;MetadataPolicy&lt;/b&gt;&lt;/p&gt;&lt;p style=&quot;margin:0px;text-align:center;font-style:italic;&quot;&gt;«MetadataPolicy»&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:4px;text-align:left;&quot;&gt;camera: combine make, model · sep &amp;quot; &amp;quot; · fallback &amp;quot;Unknown Camera&amp;quot;&lt;br&gt;capture_date: priority date_time_original &amp;gt; create_date &amp;gt; modify_date &amp;gt; file_modified&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;fontSize=12;fontFamily=Helvetica;html=1;whiteSpace=wrap;fillColor=#EEF4FF;strokeColor=#9DB8F2;fontColor=#1B1F24;" vertex="1" parent="m1:package:sd_reader">
+          <mxGeometry x="1120" y="170" width="470" height="130" as="geometry"/>
+        </mxCell>
+        <mxCell id="m1:sd_reader/layout/camera_year_date" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;b&gt;camera_year_date&lt;/b&gt;&lt;/p&gt;&lt;p style=&quot;margin:0px;text-align:center;font-style:italic;&quot;&gt;«Layout»&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:4px;text-align:left;&quot;&gt;template = &amp;quot;{camera}/{year}/{date}&amp;quot;&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;fontSize=12;fontFamily=Helvetica;html=1;whiteSpace=wrap;fillColor=#EEF4FF;strokeColor=#9DB8F2;fontColor=#1B1F24;" vertex="1" parent="m1:package:sd_reader">
+          <mxGeometry x="30" y="410" width="320" height="105" as="geometry"/>
+        </mxCell>
+        <mxCell id="m1:sd_reader/defaults" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;b&gt;Defaults&lt;/b&gt;&lt;/p&gt;&lt;p style=&quot;margin:0px;text-align:center;font-style:italic;&quot;&gt;«Defaults»&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:4px;text-align:left;&quot;&gt;destination: pictures&lt;br&gt;layout: camera_year_date&lt;br&gt;conflict_policy: skip_identical&lt;br&gt;delete_mode: keep&lt;br&gt;archive_dir: &amp;quot;_archive&amp;quot;&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;fontSize=12;fontFamily=Helvetica;html=1;whiteSpace=wrap;fillColor=#EEF4FF;strokeColor=#9DB8F2;fontColor=#1B1F24;" vertex="1" parent="m1:package:sd_reader">
+          <mxGeometry x="520" y="380" width="390" height="155" as="geometry"/>
+        </mxCell>
+        <mxCell id="m1:sd_reader/workflow/intake" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;b&gt;intake&lt;/b&gt;&lt;/p&gt;&lt;p style=&quot;margin:0px;text-align:center;font-style:italic;&quot;&gt;«Workflow»&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:4px;text-align:left;&quot;&gt;initial: idle&lt;br&gt;phases: idle, scanning, review, planning, copying, completed, failed&lt;br&gt;transitions: 12 event rules (see mde/README.md)&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;fontSize=12;fontFamily=Helvetica;html=1;whiteSpace=wrap;fillColor=#EEF4FF;strokeColor=#9DB8F2;fontColor=#1B1F24;" vertex="1" parent="m1:package:sd_reader">
+          <mxGeometry x="1040" y="360" width="440" height="165" as="geometry"/>
+        </mxCell>
+        <mxCell id="e:m1:sd_reader-defaults-layout" value="layout reference" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#8A94A6;fontColor=#5A626E;defaultLabelBackgroundColor=page;endArrow=open;endFill=0;" edge="1" parent="m1:package:sd_reader" source="m1:sd_reader/defaults" target="m1:sd_reader/layout/camera_year_date">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e:m1:sd_reader-contains-jpeg" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#8A94A6;fontColor=#5A626E;defaultLabelBackgroundColor=page;startArrow=diamond;startFill=1;endArrow=none;" edge="1" parent="m1:package:sd_reader" source="m1:sd_reader" target="m1:sd_reader/media/jpeg">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e:m1:sd_reader-contains-heif" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#8A94A6;fontColor=#5A626E;defaultLabelBackgroundColor=page;startArrow=diamond;startFill=1;endArrow=none;" edge="1" parent="m1:package:sd_reader" source="m1:sd_reader" target="m1:sd_reader/media/heif">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e:m1:sd_reader-contains-tiff" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#8A94A6;fontColor=#5A626E;defaultLabelBackgroundColor=page;startArrow=diamond;startFill=1;endArrow=none;" edge="1" parent="m1:package:sd_reader" source="m1:sd_reader" target="m1:sd_reader/media/tiff">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e:m1:sd_reader-contains-raw" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#8A94A6;fontColor=#5A626E;defaultLabelBackgroundColor=page;startArrow=diamond;startFill=1;endArrow=none;" edge="1" parent="m1:package:sd_reader" source="m1:sd_reader" target="m1:sd_reader/media/raw">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e:m1:sd_reader-contains-metadata" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#8A94A6;fontColor=#5A626E;defaultLabelBackgroundColor=page;startArrow=diamond;startFill=1;endArrow=none;" edge="1" parent="m1:package:sd_reader" source="m1:sd_reader" target="m1:sd_reader/metadata">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e:m1:sd_reader-contains-camera_year_date" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#8A94A6;fontColor=#5A626E;defaultLabelBackgroundColor=page;startArrow=diamond;startFill=1;endArrow=none;" edge="1" parent="m1:package:sd_reader" source="m1:sd_reader" target="m1:sd_reader/layout/camera_year_date">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="10" y="150"/>
+              <mxPoint x="10" y="435"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e:m1:sd_reader-contains-defaults" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#8A94A6;fontColor=#5A626E;defaultLabelBackgroundColor=page;startArrow=diamond;startFill=1;endArrow=none;" edge="1" parent="m1:package:sd_reader" source="m1:sd_reader" target="m1:sd_reader/defaults">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1000" y="330"/>
+              <mxPoint x="715" y="330"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e:m1:sd_reader-contains-intake" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#8A94A6;fontColor=#5A626E;defaultLabelBackgroundColor=page;startArrow=diamond;startFill=1;endArrow=none;" edge="1" parent="m1:package:sd_reader" source="m1:sd_reader" target="m1:sd_reader/workflow/intake">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1640" y="70"/>
+              <mxPoint x="1640" y="440"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="_title" value="&lt;b&gt;sd-reader Intake model&lt;/b&gt; · M1 (application model) level" style="text;html=1;align=left;verticalAlign=middle;fontSize=16;fontStyle=1;fontColor=#1B1F24;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="40" y="14" width="1820" height="28" as="geometry"/>
+        </mxCell>
+        <mxCell id="_provenance" value="Generated by tools/diagram-gen from mde/models/sd-reader.intake, mde/metamodel/intake.toml, mde/README.md. DO NOT EDIT." style="text;html=1;align=left;verticalAlign=middle;fontSize=11;fontColor=#5A626E;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="40" y="728" width="1820" height="22" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

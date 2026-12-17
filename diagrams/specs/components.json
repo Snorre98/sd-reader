@@ -1,0 +1,316 @@
+{
+  "view_id": "02-components",
+  "title": "sd-reader runtime components",
+  "level": "Component (as built)",
+  "question": "How do the runtime modules and generated Intake policy collaborate to scan, plan, and transfer?",
+  "source_refs": [
+    "src/lib.rs",
+    "src/generated/mod.rs",
+    "mde/README.md#Runtime boundary"
+  ],
+  "notes": [
+    "Cross-component dependencies are shown; within-component imports and embedded test modules are omitted."
+  ],
+  "containers": [
+    {
+      "id": "cmp:presentation",
+      "label": "Presentation & control",
+      "kind": "layer"
+    },
+    {
+      "id": "cmp:intake",
+      "label": "Intake workflow",
+      "kind": "layer"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "cmp:cli-tui",
+      "kind": "component",
+      "label": "CLI + TUI",
+      "details": [
+        "main.rs, tui.rs, ui/mod.rs",
+        "CLI config, terminal loop, rendering"
+      ],
+      "covers": [
+        "src/main.rs",
+        "src/tui.rs",
+        "src/ui/mod.rs"
+      ],
+      "container": "cmp:presentation",
+      "source_ref": "src/tui.rs#pub fn run_tui"
+    },
+    {
+      "id": "cmp:app",
+      "kind": "component",
+      "label": "App controller",
+      "details": [
+        "app.rs",
+        "State, key handling, workflow transitions"
+      ],
+      "covers": [
+        "src/app.rs"
+      ],
+      "container": "cmp:presentation",
+      "source_ref": "src/app.rs#impl App"
+    },
+    {
+      "id": "cmp:workers",
+      "kind": "component",
+      "label": "Background workers",
+      "details": [
+        "worker.rs",
+        "Scan / plan / transfer threads"
+      ],
+      "covers": [
+        "src/worker.rs"
+      ],
+      "container": "cmp:intake",
+      "source_ref": "src/worker.rs#pub fn spawn_transfer"
+    },
+    {
+      "id": "cmp:discovery-metadata",
+      "kind": "component",
+      "label": "Discovery + metadata",
+      "details": [
+        "discover.rs, metadata.rs",
+        "Mount scan + EXIF/mtime facts"
+      ],
+      "covers": [
+        "src/discover.rs",
+        "src/metadata.rs"
+      ],
+      "container": "cmp:intake",
+      "source_ref": "src/metadata.rs#pub fn extract_metadata"
+    },
+    {
+      "id": "cmp:planning",
+      "kind": "component",
+      "label": "Layout + planning",
+      "details": [
+        "layout.rs, plan.rs",
+        "Target paths, conflicts, archive matches"
+      ],
+      "covers": [
+        "src/layout.rs",
+        "src/plan.rs"
+      ],
+      "container": "cmp:intake",
+      "source_ref": "src/plan.rs#pub fn build_plan"
+    },
+    {
+      "id": "cmp:transfer",
+      "kind": "component",
+      "label": "Transfer engine",
+      "details": [
+        "transfer.rs, hash.rs",
+        "Atomic verified copy + BLAKE3"
+      ],
+      "covers": [
+        "src/transfer.rs",
+        "src/hash.rs"
+      ],
+      "container": "cmp:intake",
+      "source_ref": "src/transfer.rs#pub fn copy_verified"
+    },
+    {
+      "id": "cmp:generated",
+      "kind": "generated_component",
+      "label": "Generated Intake policy",
+      "details": [
+        "catalog, layout, metadata,",
+        "policies, workflow modules",
+        "No I/O; pure policy"
+      ],
+      "covers": [
+        "src/generated/catalog.rs",
+        "src/generated/layout.rs",
+        "src/generated/metadata.rs",
+        "src/generated/policies.rs",
+        "src/generated/workflow.rs",
+        "src/generated/mod.rs"
+      ],
+      "source_ref": "src/generated/mod.rs#MODEL_PACKAGE"
+    },
+    {
+      "id": "cmp:shared-lib",
+      "kind": "shared_component",
+      "label": "Shared platform + domain",
+      "details": [
+        "config.rs, domain.rs",
+        "Pictures path + MediaFile/CaptureDate"
+      ],
+      "covers": [
+        "src/config.rs",
+        "src/domain.rs"
+      ],
+      "source_ref": "src/domain.rs#pub struct MediaFile"
+    },
+    {
+      "id": "ext:card",
+      "kind": "datastore",
+      "label": "SD card / DCIM",
+      "details": [
+        "Mounted photos + EXIF"
+      ],
+      "source_ref": "README.md#Running"
+    },
+    {
+      "id": "ext:pictures",
+      "kind": "datastore",
+      "label": "Pictures + _archive",
+      "details": [
+        "Destination folders"
+      ],
+      "source_ref": "README.md#Staging folders"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e:cmp:cli-actions",
+      "source": "cmp:cli-tui",
+      "target": "cmp:app",
+      "kind": "flow",
+      "label": "key actions",
+      "source_ref": "src/app.rs#pub fn handle_key"
+    },
+    {
+      "id": "e:cmp:cli-render",
+      "source": "cmp:app",
+      "target": "cmp:cli-tui",
+      "kind": "data",
+      "label": "render state",
+      "source_ref": "src/ui/mod.rs#pub fn draw"
+    },
+    {
+      "id": "e:cmp:app-commands",
+      "source": "cmp:app",
+      "target": "cmp:workers",
+      "kind": "flow",
+      "label": "Scan / Transfer commands",
+      "source_ref": "src/app.rs#pub enum AppCommand"
+    },
+    {
+      "id": "e:cmp:worker-events",
+      "source": "cmp:workers",
+      "target": "cmp:app",
+      "kind": "async",
+      "label": "WorkerEvent",
+      "source_ref": "src/worker.rs#pub enum WorkerEvent"
+    },
+    {
+      "id": "e:cmp:spawn-scan",
+      "source": "cmp:workers",
+      "target": "cmp:discovery-metadata",
+      "kind": "flow",
+      "label": "scan + EXIF",
+      "source_ref": "src/worker.rs#pub fn spawn_scan"
+    },
+    {
+      "id": "e:cmp:build-plan",
+      "source": "cmp:workers",
+      "target": "cmp:planning",
+      "kind": "flow",
+      "label": "build plan",
+      "source_ref": "src/worker.rs#build_plan"
+    },
+    {
+      "id": "e:cmp:execute-plan",
+      "source": "cmp:workers",
+      "target": "cmp:transfer",
+      "kind": "flow",
+      "label": "execute plan",
+      "source_ref": "src/worker.rs#execute_plan"
+    },
+    {
+      "id": "e:cmp:scan-card",
+      "source": "cmp:discovery-metadata",
+      "target": "ext:card",
+      "kind": "data",
+      "label": "read-only DCIM scan",
+      "source_ref": "src/discover.rs#discover_sources"
+    },
+    {
+      "id": "e:cmp:plan-pictures",
+      "source": "cmp:planning",
+      "target": "ext:pictures",
+      "kind": "data",
+      "label": "inspect target + _archive",
+      "source_ref": "src/plan.rs#find_archived_match"
+    },
+    {
+      "id": "e:cmp:transfer-pictures",
+      "source": "cmp:transfer",
+      "target": "ext:pictures",
+      "kind": "data",
+      "label": "verified copy + _archive",
+      "source_ref": "src/transfer.rs#execute_plan"
+    },
+    {
+      "id": "e:cmp:transfer-delete",
+      "source": "cmp:transfer",
+      "target": "ext:card",
+      "kind": "optional",
+      "label": "delete after verify (opt-in)",
+      "source_ref": "src/transfer.rs#delete_source_after_copy"
+    },
+    {
+      "id": "e:cmp:app-policy",
+      "source": "cmp:app",
+      "target": "cmp:generated",
+      "kind": "data",
+      "label": "defaults + workflow.advance",
+      "source_ref": "src/generated/workflow.rs#pub fn advance"
+    },
+    {
+      "id": "e:cmp:scan-policy",
+      "source": "cmp:discovery-metadata",
+      "target": "cmp:generated",
+      "kind": "dependency",
+      "label": "catalog + metadata rules",
+      "source_ref": "src/generated/metadata.rs#resolve_camera"
+    },
+    {
+      "id": "e:cmp:plan-policy",
+      "source": "cmp:planning",
+      "target": "cmp:generated",
+      "kind": "dependency",
+      "label": "layout + policy enums",
+      "source_ref": "src/generated/policies.rs#ConflictPolicy"
+    },
+    {
+      "id": "e:cmp:transfer-policy",
+      "source": "cmp:transfer",
+      "target": "cmp:generated",
+      "kind": "dependency",
+      "label": "policies + archive name",
+      "source_ref": "src/generated/policies.rs#ARCHIVE_DIR_NAME"
+    },
+    {
+      "id": "e:cmp:app-shared",
+      "source": "cmp:app",
+      "target": "cmp:shared-lib",
+      "kind": "dependency",
+      "label": "shared types + paths",
+      "source_ref": "src/config.rs#resolve_destination"
+    }
+  ],
+  "excluded": [
+    {
+      "source_id": "src/lib.rs",
+      "reason": "Crate module export surface only; no runtime behaviour."
+    },
+    {
+      "source_id": "cmp:within-component-imports",
+      "reason": "Imports internal to one component are omitted; nodes list the modules they cover."
+    },
+    {
+      "source_id": "cmp:shared-type-imports",
+      "reason": "Planning and transfer also import shared domain types; those dependency edges are omitted to keep the collaboration view legible, and shared-lib lists the covered modules."
+    },
+    {
+      "source_id": "cmp:test-modules",
+      "reason": "Embedded test modules are test code, not runtime components."
+    }
+  ]
+}

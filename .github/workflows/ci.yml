@@ -22,8 +22,14 @@ jobs:
       - name: Verify generated code is current
         run: cargo run -p mde-gen -- verify
 
+      - name: Verify diagrams are current
+        run: cargo run -p diagram-gen -- verify
+
       - name: Clippy
         run: cargo clippy --workspace --all-targets -- -D warnings
 
       - name: Tests
         run: cargo test --workspace
+
+      - name: Installer test
+        run: bash tools/install-test.sh

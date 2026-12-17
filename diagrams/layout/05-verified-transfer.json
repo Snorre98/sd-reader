@@ -1,0 +1,124 @@
+{
+  "view_id": "05-verified-transfer",
+  "theme": "calm",
+  "page": {
+    "width": 1520,
+    "height": 1200
+  },
+  "containers": {},
+  "vertices": {
+    "m0:start": {
+      "x": 620,
+      "y": 50,
+      "width": 240,
+      "height": 60,
+      "role": "start_end"
+    },
+    "m0:plan": {
+      "x": 600,
+      "y": 140,
+      "width": 280,
+      "height": 75,
+      "role": "step"
+    },
+    "m0:space": {
+      "x": 610,
+      "y": 250,
+      "width": 260,
+      "height": 65,
+      "role": "step"
+    },
+    "m0:ensure": {
+      "x": 590,
+      "y": 345,
+      "width": 300,
+      "height": 70,
+      "role": "step"
+    },
+    "m0:action": {
+      "x": 620,
+      "y": 450,
+      "width": 240,
+      "height": 110,
+      "role": "decision"
+    },
+    "m0:copy-stage": {
+      "x": 1010,
+      "y": 450,
+      "width": 280,
+      "height": 70,
+      "role": "step"
+    },
+    "m0:copy-verify": {
+      "x": 1010,
+      "y": 555,
+      "width": 280,
+      "height": 75,
+      "role": "step"
+    },
+    "m0:copy-publish": {
+      "x": 1010,
+      "y": 660,
+      "width": 280,
+      "height": 75,
+      "role": "step"
+    },
+    "m0:skip": {
+      "x": 80,
+      "y": 470,
+      "width": 270,
+      "height": 75,
+      "role": "step"
+    },
+    "m0:delete-check": {
+      "x": 610,
+      "y": 690,
+      "width": 250,
+      "height": 110,
+      "role": "decision"
+    },
+    "m0:delete": {
+      "x": 250,
+      "y": 875,
+      "width": 260,
+      "height": 75,
+      "role": "step"
+    },
+    "m0:keep": {
+      "x": 625,
+      "y": 875,
+      "width": 240,
+      "height": 75,
+      "role": "step"
+    },
+    "m0:finish": {
+      "x": 590,
+      "y": 1010,
+      "width": 320,
+      "height": 80,
+      "role": "start_end"
+    }
+  },
+  "edges": {
+    "e:m0:skip-finish": {
+      "waypoints": [
+        {
+          "x": 215,
+          "y": 1050
+        }
+      ]
+    },
+    "e:m0:delete-finish": {
+      "waypoints": [
+        {
+          "x": 380,
+          "y": 1000
+        },
+        {
+          "x": 610,
+          "y": 1000
+        }
+      ]
+    }
+  }
+}

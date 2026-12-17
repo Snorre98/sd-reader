@@ -11,6 +11,9 @@ self-contained Rust crate (`tools/mde-gen`); Eclipse/Xtext/EMF are not required.
 | M1 | `models/sd-reader.intake` | Instance for this application: media kinds, metadata rules, layout, defaults and workflow. |
 | M0 | Running `sd-reader` | Uses generated Rust modules and hand-written runtime services. |
 
+Generated draw.io views of the M2 metamodel, M1 model, runtime components, and
+M0 transfer pipeline live in [`../diagrams/README.md`](../diagrams/README.md).
+
 The metamodel is data, not just documentation: `mde-gen` loads it to check
 attribute presence, list cardinalities and enum values, and reads enum tables
 (labels, descriptions, formatters, fact types) to generate code.

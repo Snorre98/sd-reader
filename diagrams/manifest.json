@@ -1,0 +1,135 @@
+{
+  "generator": "tools/diagram-gen",
+  "views": [
+    {
+      "id": "01-context",
+      "title": "sd-reader in context",
+      "level": "System context",
+      "question": "Who and what does sd-reader exchange data with, and what stays outside its responsibility?",
+      "tool": "drawio",
+      "origin": "generated",
+      "extractor": "curated_spec",
+      "spec": "diagrams/specs/context.json",
+      "canonical_sources": [
+        "README.md",
+        "src/discover.rs",
+        "src/plan.rs",
+        "src/transfer.rs"
+      ],
+      "view_data": "diagrams/data/01-context.json",
+      "layout": "diagrams/layout/01-context.json",
+      "outputs": [
+        "diagrams/generated/01-context.drawio"
+      ],
+      "validation": [
+        "semantic",
+        "drawio-strict",
+        "visual",
+        "drift"
+      ]
+    },
+    {
+      "id": "02-components",
+      "title": "sd-reader runtime components",
+      "level": "Component (as built)",
+      "question": "How do the runtime modules and generated Intake policy collaborate to scan, plan, and transfer?",
+      "tool": "drawio",
+      "origin": "generated",
+      "extractor": "curated_spec",
+      "spec": "diagrams/specs/components.json",
+      "canonical_sources": [
+        "src/",
+        "mde/README.md",
+        "Cargo.toml"
+      ],
+      "view_data": "diagrams/data/02-components.json",
+      "layout": "diagrams/layout/02-components.json",
+      "outputs": [
+        "diagrams/generated/02-components.drawio"
+      ],
+      "validation": [
+        "semantic",
+        "drawio-strict",
+        "visual",
+        "drift"
+      ]
+    },
+    {
+      "id": "03-intake-metamodel",
+      "title": "Intake metamodel",
+      "level": "M2 (metamodel)",
+      "question": "What vocabulary and structure define the Intake modeling language?",
+      "tool": "drawio",
+      "origin": "generated",
+      "extractor": "m2_metamodel",
+      "canonical_sources": [
+        "mde/metamodel/intake.toml",
+        "mde/README.md"
+      ],
+      "view_data": "diagrams/data/03-intake-metamodel.json",
+      "layout": "diagrams/layout/03-intake-metamodel.json",
+      "outputs": [
+        "diagrams/generated/03-intake-metamodel.drawio"
+      ],
+      "validation": [
+        "semantic",
+        "drawio-strict",
+        "visual",
+        "drift"
+      ]
+    },
+    {
+      "id": "04-sd-reader-model",
+      "title": "sd-reader Intake model",
+      "level": "M1 (application model)",
+      "question": "What concrete intake policy does the sd-reader instance configure?",
+      "tool": "drawio",
+      "origin": "generated",
+      "extractor": "m1_intake",
+      "canonical_sources": [
+        "mde/models/sd-reader.intake",
+        "mde/metamodel/intake.toml",
+        "mde/README.md"
+      ],
+      "view_data": "diagrams/data/04-sd-reader-model.json",
+      "layout": "diagrams/layout/04-sd-reader-model.json",
+      "outputs": [
+        "diagrams/generated/04-sd-reader-model.drawio"
+      ],
+      "validation": [
+        "semantic",
+        "drawio-strict",
+        "visual",
+        "drift"
+      ]
+    },
+    {
+      "id": "05-verified-transfer",
+      "title": "Verified transfer pipeline",
+      "level": "M0 (runtime behaviour)",
+      "question": "How does a confirmed transfer preserve data safety from card to Pictures?",
+      "tool": "drawio",
+      "origin": "generated",
+      "extractor": "curated_spec",
+      "spec": "diagrams/specs/verified-transfer.json",
+      "canonical_sources": [
+        "src/app.rs",
+        "src/worker.rs",
+        "src/plan.rs",
+        "src/transfer.rs",
+        "README.md"
+      ],
+      "view_data": "diagrams/data/05-verified-transfer.json",
+      "layout": "diagrams/layout/05-verified-transfer.json",
+      "outputs": [
+        "diagrams/generated/05-verified-transfer.drawio"
+      ],
+      "validation": [
+        "semantic",
+        "drawio-strict",
+        "visual",
+        "drift"
+      ]
+    }
+  ]
+}

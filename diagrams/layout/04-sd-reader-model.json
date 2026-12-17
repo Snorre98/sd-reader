@@ -1,0 +1,120 @@
+{
+  "view_id": "04-sd-reader-model",
+  "theme": "calm",
+  "page": {
+    "width": 1900,
+    "height": 760
+  },
+  "containers": {
+    "m1:package:sd_reader": {
+      "x": 40,
+      "y": 70,
+      "width": 1820,
+      "height": 600,
+      "role": "container"
+    }
+  },
+  "vertices": {
+    "m1:sd_reader": {
+      "x": 760,
+      "y": 30,
+      "width": 320,
+      "height": 80,
+      "role": "step"
+    },
+    "m1:sd_reader/media/jpeg": {
+      "x": 30,
+      "y": 180,
+      "width": 200,
+      "height": 90,
+      "role": "step"
+    },
+    "m1:sd_reader/media/heif": {
+      "x": 250,
+      "y": 180,
+      "width": 200,
+      "height": 90,
+      "role": "step"
+    },
+    "m1:sd_reader/media/tiff": {
+      "x": 470,
+      "y": 180,
+      "width": 200,
+      "height": 90,
+      "role": "step"
+    },
+    "m1:sd_reader/media/raw": {
+      "x": 690,
+      "y": 180,
+      "width": 230,
+      "height": 100,
+      "role": "step"
+    },
+    "m1:sd_reader/metadata": {
+      "x": 1120,
+      "y": 170,
+      "width": 470,
+      "height": 130,
+      "role": "step"
+    },
+    "m1:sd_reader/layout/camera_year_date": {
+      "x": 30,
+      "y": 410,
+      "width": 320,
+      "height": 105,
+      "role": "step"
+    },
+    "m1:sd_reader/defaults": {
+      "x": 520,
+      "y": 380,
+      "width": 390,
+      "height": 155,
+      "role": "step"
+    },
+    "m1:sd_reader/workflow/intake": {
+      "x": 1040,
+      "y": 360,
+      "width": 440,
+      "height": 165,
+      "role": "step"
+    }
+  },
+  "edges": {
+    "e:m1:sd_reader-contains-intake": {
+      "waypoints": [
+        {
+          "x": 1640,
+          "y": 70
+        },
+        {
+          "x": 1640,
+          "y": 440
+        }
+      ]
+    },
+    "e:m1:sd_reader-contains-defaults": {
+      "waypoints": [
+        {
+          "x": 1000,
+          "y": 330
+        },
+        {
+          "x": 715,
+          "y": 330
+        }
+      ]
+    },
+    "e:m1:sd_reader-contains-camera_year_date": {
+      "waypoints": [
+        {
+          "x": 10,
+          "y": 150
+        },
+        {
+          "x": 10,
+          "y": 435
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,250 @@
+{
+  "view_id": "02-components",
+  "theme": "calm",
+  "page": {
+    "width": 1900,
+    "height": 1000
+  },
+  "containers": {
+    "cmp:presentation": {
+      "x": 40,
+      "y": 70,
+      "width": 620,
+      "height": 230,
+      "role": "container"
+    },
+    "cmp:intake": {
+      "x": 700,
+      "y": 70,
+      "width": 960,
+      "height": 420,
+      "role": "container"
+    }
+  },
+  "vertices": {
+    "cmp:cli-tui": {
+      "x": 20,
+      "y": 55,
+      "width": 230,
+      "height": 110,
+      "role": "step"
+    },
+    "cmp:app": {
+      "x": 370,
+      "y": 55,
+      "width": 230,
+      "height": 110,
+      "role": "step"
+    },
+    "cmp:workers": {
+      "x": 350,
+      "y": 40,
+      "width": 240,
+      "height": 95,
+      "role": "step"
+    },
+    "cmp:discovery-metadata": {
+      "x": 30,
+      "y": 235,
+      "width": 270,
+      "height": 120,
+      "role": "step"
+    },
+    "cmp:planning": {
+      "x": 345,
+      "y": 235,
+      "width": 270,
+      "height": 120,
+      "role": "step"
+    },
+    "cmp:transfer": {
+      "x": 660,
+      "y": 235,
+      "width": 270,
+      "height": 120,
+      "role": "step"
+    },
+    "cmp:shared-lib": {
+      "x": 60,
+      "y": 550,
+      "width": 310,
+      "height": 110,
+      "role": "step"
+    },
+    "cmp:generated": {
+      "x": 1030,
+      "y": 550,
+      "width": 340,
+      "height": 110,
+      "role": "data"
+    },
+    "ext:card": {
+      "x": 730,
+      "y": 820,
+      "width": 260,
+      "height": 90,
+      "role": "external"
+    },
+    "ext:pictures": {
+      "x": 1500,
+      "y": 820,
+      "width": 280,
+      "height": 90,
+      "role": "data"
+    }
+  },
+  "edges": {
+    "e:cmp:cli-actions": {
+      "waypoints": [
+        {
+          "x": 310,
+          "y": 80
+        }
+      ]
+    },
+    "e:cmp:cli-render": {
+      "waypoints": [
+        {
+          "x": 310,
+          "y": 145
+        }
+      ]
+    },
+    "e:cmp:app-commands": {
+      "waypoints": [
+        {
+          "x": 850,
+          "y": 145
+        }
+      ]
+    },
+    "e:cmp:worker-events": {
+      "waypoints": [
+        {
+          "x": 850,
+          "y": 235
+        }
+      ]
+    },
+    "e:cmp:spawn-scan": {
+      "waypoints": [
+        {
+          "x": 470,
+          "y": 180
+        },
+        {
+          "x": 165,
+          "y": 180
+        }
+      ]
+    },
+    "e:cmp:execute-plan": {
+      "waypoints": [
+        {
+          "x": 470,
+          "y": 195
+        },
+        {
+          "x": 795,
+          "y": 195
+        }
+      ]
+    },
+    "e:cmp:scan-card": {
+      "waypoints": [
+        {
+          "x": 700,
+          "y": 600
+        },
+        {
+          "x": 700,
+          "y": 865
+        }
+      ]
+    },
+    "e:cmp:plan-pictures": {
+      "waypoints": [
+        {
+          "x": 1420,
+          "y": 470
+        },
+        {
+          "x": 1420,
+          "y": 760
+        },
+        {
+          "x": 1640,
+          "y": 760
+        }
+      ]
+    },
+    "e:cmp:transfer-pictures": {
+      "waypoints": [
+        {
+          "x": 1700,
+          "y": 470
+        }
+      ]
+    },
+    "e:cmp:transfer-delete": {
+      "waypoints": [
+        {
+          "x": 1810,
+          "y": 470
+        },
+        {
+          "x": 1810,
+          "y": 770
+        },
+        {
+          "x": 860,
+          "y": 770
+        }
+      ]
+    },
+    "e:cmp:app-policy": {
+      "waypoints": [
+        {
+          "x": 680,
+          "y": 640
+        },
+        {
+          "x": 1030,
+          "y": 640
+        }
+      ]
+    },
+    "e:cmp:scan-policy": {
+      "waypoints": [
+        {
+          "x": 1010,
+          "y": 365
+        },
+        {
+          "x": 1010,
+          "y": 610
+        }
+      ]
+    },
+    "e:cmp:transfer-policy": {
+      "waypoints": [
+        {
+          "x": 1310,
+          "y": 480
+        }
+      ]
+    },
+    "e:cmp:app-shared": {
+      "waypoints": [
+        {
+          "x": 400,
+          "y": 450
+        },
+        {
+          "x": 210,
+          "y": 450
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,324 @@
+{
+  "view_id": "03-intake-metamodel",
+  "title": "Intake metamodel",
+  "level": "M2 (metamodel)",
+  "question": "What vocabulary and structure define the Intake modeling language?",
+  "source_refs": [
+    "mde/metamodel/intake.toml",
+    "mde/README.md#M2 summary"
+  ],
+  "notes": [
+    "Layout -> LayoutField is a documented projection of the template attribute; it is not a typed M2 reference."
+  ],
+  "containers": [
+    {
+      "id": "pkg:intake",
+      "label": "package intake (version 1)",
+      "kind": "package"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "m2:concept:IntakeModel",
+      "kind": "concept",
+      "label": "IntakeModel",
+      "stereotype": "«concept»",
+      "details": [
+        "package: identifier [1]"
+      ],
+      "container": "pkg:intake",
+      "source_ref": "mde/metamodel/intake.toml#name = \"IntakeModel\""
+    },
+    {
+      "id": "m2:concept:MediaKind",
+      "kind": "concept",
+      "label": "MediaKind",
+      "stereotype": "«concept»",
+      "details": [
+        "name: identifier [1]",
+        "extensions: item [1..*]"
+      ],
+      "constraints": [
+        "unique-kind-names",
+        "extension-syntax",
+        "disjoint-extensions"
+      ],
+      "container": "pkg:intake",
+      "source_ref": "mde/metamodel/intake.toml#name = \"MediaKind\""
+    },
+    {
+      "id": "m2:concept:MetadataPolicy",
+      "kind": "concept",
+      "label": "MetadataPolicy",
+      "stereotype": "«concept»",
+      "details": [
+        "camera_sources: FactKind [1..*]",
+        "camera_separator: string [1]",
+        "camera_fallback: string [1]",
+        "capture_date_sources: FactKind [1..*]"
+      ],
+      "constraints": [
+        "camera-facts-are-strings",
+        "date-facts-are-dates",
+        "unique-fact-sources",
+        "non-empty-separator-and-fallback"
+      ],
+      "container": "pkg:intake",
+      "source_ref": "mde/metamodel/intake.toml#name = \"MetadataPolicy\""
+    },
+    {
+      "id": "m2:concept:Layout",
+      "kind": "concept",
+      "label": "Layout",
+      "stereotype": "«concept»",
+      "details": [
+        "name: identifier [1]",
+        "template: template [1]"
+      ],
+      "constraints": [
+        "unique-layout-names",
+        "safe-relative-template"
+      ],
+      "container": "pkg:intake",
+      "source_ref": "mde/metamodel/intake.toml#name = \"Layout\""
+    },
+    {
+      "id": "m2:concept:Defaults",
+      "kind": "concept",
+      "label": "Defaults",
+      "stereotype": "«concept»",
+      "details": [
+        "destination: Destination [1]",
+        "layout: Layout [1]",
+        "conflict_policy: ConflictPolicy [1]",
+        "delete_mode: DeleteMode [1]",
+        "archive_dir: string [1]"
+      ],
+      "constraints": [
+        "layout-reference-exists",
+        "archive-dir-safe-component",
+        "archive-dir-not-a-layout-component"
+      ],
+      "container": "pkg:intake",
+      "source_ref": "mde/metamodel/intake.toml#name = \"Defaults\""
+    },
+    {
+      "id": "m2:concept:Workflow",
+      "kind": "concept",
+      "label": "Workflow",
+      "stereotype": "«concept»",
+      "details": [
+        "name: identifier [1]",
+        "initial: identifier [1]",
+        "phases: item [1..*]"
+      ],
+      "constraints": [
+        "unique-phases",
+        "initial-phase-declared",
+        "unique-transition-per-event-and-source",
+        "all-phases-reachable"
+      ],
+      "container": "pkg:intake",
+      "source_ref": "mde/metamodel/intake.toml#name = \"Workflow\""
+    },
+    {
+      "id": "m2:concept:Transition",
+      "kind": "concept",
+      "label": "Transition",
+      "stereotype": "«concept»",
+      "details": [
+        "event: identifier [1]",
+        "from: Phase [1..*]",
+        "to: Phase [1]"
+      ],
+      "constraints": [
+        "phases-declared"
+      ],
+      "container": "pkg:intake",
+      "source_ref": "mde/metamodel/intake.toml#name = \"Transition\""
+    },
+    {
+      "id": "m2:enum:FactKind",
+      "kind": "enum",
+      "label": "FactKind",
+      "stereotype": "«enum»",
+      "details": [
+        "make: string",
+        "model: string",
+        "date_time_original: date",
+        "create_date: date",
+        "modify_date: date",
+        "file_modified: date"
+      ],
+      "container": "pkg:intake",
+      "source_ref": "mde/metamodel/intake.toml#name = \"FactKind\""
+    },
+    {
+      "id": "m2:enum:ConflictPolicy",
+      "kind": "enum",
+      "label": "ConflictPolicy",
+      "stereotype": "«enum»",
+      "details": [
+        "skip_identical",
+        "rename",
+        "skip"
+      ],
+      "container": "pkg:intake",
+      "source_ref": "mde/metamodel/intake.toml#name = \"ConflictPolicy\""
+    },
+    {
+      "id": "m2:enum:DeleteMode",
+      "kind": "enum",
+      "label": "DeleteMode",
+      "stereotype": "«enum»",
+      "details": [
+        "keep",
+        "delete_after_verify"
+      ],
+      "container": "pkg:intake",
+      "source_ref": "mde/metamodel/intake.toml#name = \"DeleteMode\""
+    },
+    {
+      "id": "m2:enum:Destination",
+      "kind": "enum",
+      "label": "Destination",
+      "stereotype": "«enum»",
+      "details": [
+        "pictures"
+      ],
+      "container": "pkg:intake",
+      "source_ref": "mde/metamodel/intake.toml#name = \"Destination\""
+    },
+    {
+      "id": "m2:enum:LayoutField",
+      "kind": "enum",
+      "label": "LayoutField",
+      "stereotype": "«enum»",
+      "details": [
+        "camera -> camera",
+        "year -> year4",
+        "month -> month2",
+        "day -> day2",
+        "date -> iso_date"
+      ],
+      "container": "pkg:intake",
+      "source_ref": "mde/metamodel/intake.toml#name = \"LayoutField\""
+    }
+  ],
+  "edges": [
+    {
+      "id": "e:m2:IntakeModel-contains-MediaKind",
+      "source": "m2:concept:IntakeModel",
+      "target": "m2:concept:MediaKind",
+      "kind": "composition",
+      "label": "",
+      "source_ref": "mde/metamodel/intake.toml#MediaKind"
+    },
+    {
+      "id": "e:m2:IntakeModel-contains-MetadataPolicy",
+      "source": "m2:concept:IntakeModel",
+      "target": "m2:concept:MetadataPolicy",
+      "kind": "composition",
+      "label": "",
+      "source_ref": "mde/metamodel/intake.toml#MetadataPolicy"
+    },
+    {
+      "id": "e:m2:IntakeModel-contains-Layout",
+      "source": "m2:concept:IntakeModel",
+      "target": "m2:concept:Layout",
+      "kind": "composition",
+      "label": "",
+      "source_ref": "mde/metamodel/intake.toml#Layout"
+    },
+    {
+      "id": "e:m2:IntakeModel-contains-Defaults",
+      "source": "m2:concept:IntakeModel",
+      "target": "m2:concept:Defaults",
+      "kind": "composition",
+      "label": "",
+      "source_ref": "mde/metamodel/intake.toml#Defaults"
+    },
+    {
+      "id": "e:m2:IntakeModel-contains-Workflow",
+      "source": "m2:concept:IntakeModel",
+      "target": "m2:concept:Workflow",
+      "kind": "composition",
+      "label": "",
+      "source_ref": "mde/metamodel/intake.toml#Workflow"
+    },
+    {
+      "id": "e:m2:MetadataPolicy-FactKind-camera_sources",
+      "source": "m2:concept:MetadataPolicy",
+      "target": "m2:enum:FactKind",
+      "kind": "association",
+      "label": "camera_sources [1..*]",
+      "source_ref": "mde/metamodel/intake.toml#camera_sources"
+    },
+    {
+      "id": "e:m2:MetadataPolicy-FactKind-capture_date_sources",
+      "source": "m2:concept:MetadataPolicy",
+      "target": "m2:enum:FactKind",
+      "kind": "association",
+      "label": "capture_date_sources [1..*]",
+      "source_ref": "mde/metamodel/intake.toml#capture_date_sources"
+    },
+    {
+      "id": "e:m2:Defaults-Destination-destination",
+      "source": "m2:concept:Defaults",
+      "target": "m2:enum:Destination",
+      "kind": "association",
+      "label": "destination [1]",
+      "source_ref": "mde/metamodel/intake.toml#destination"
+    },
+    {
+      "id": "e:m2:Defaults-Layout-layout",
+      "source": "m2:concept:Defaults",
+      "target": "m2:concept:Layout",
+      "kind": "association",
+      "label": "layout [1]",
+      "source_ref": "mde/metamodel/intake.toml#layout"
+    },
+    {
+      "id": "e:m2:Defaults-ConflictPolicy-conflict_policy",
+      "source": "m2:concept:Defaults",
+      "target": "m2:enum:ConflictPolicy",
+      "kind": "association",
+      "label": "conflict_policy [1]",
+      "source_ref": "mde/metamodel/intake.toml#conflict_policy"
+    },
+    {
+      "id": "e:m2:Defaults-DeleteMode-delete_mode",
+      "source": "m2:concept:Defaults",
+      "target": "m2:enum:DeleteMode",
+      "kind": "association",
+      "label": "delete_mode [1]",
+      "source_ref": "mde/metamodel/intake.toml#delete_mode"
+    },
+    {
+      "id": "e:m2:Workflow-contains-Transition",
+      "source": "m2:concept:Workflow",
+      "target": "m2:concept:Transition",
+      "kind": "composition",
+      "label": "",
+      "source_ref": "mde/metamodel/intake.toml#Transition"
+    },
+    {
+      "id": "e:m2:Layout-LayoutField-template",
+      "source": "m2:concept:Layout",
+      "target": "m2:enum:LayoutField",
+      "kind": "association",
+      "label": "template fields",
+      "source_ref": "mde/README.md#LayoutField"
+    }
+  ],
+  "excluded": [
+    {
+      "source_id": "m2:constraints",
+      "reason": "Named constraints are stored in view data and enforced by mde-gen; omitted from class boxes to keep them legible."
+    },
+    {
+      "source_id": "m2:Phase",
+      "reason": "Workflow phases are constrained identifier values, not a separate M2 concept."
+    }
+  ]
+}
